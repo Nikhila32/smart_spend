@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget - Smart-Spend</title>
+  <link rel="stylesheet" href="style1.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><h2>💰 Smart-Spend</h2></div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="expenses.html" class="nav-link">Expenses</a>
+        <a href="budget.html" class="nav-link active">Budget</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="section-header">
+      <h2>Budget Management</h2>
+    </div>
+
+    <div class="budget-container">
+      <div class="budget-form">
+        <h3>Set Monthly Budget</h3>
+        <form onsubmit="setBudget(event)">
+          <div class="form-group">
+            <label for="budget-category">Category</label>
+            <select id="budget-category" required>
+              <option value="">Select Category</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="budget-amount">Budget Amount</label>
+            <input type="number" id="budget-amount" step="0.01" required />
+          </div>
+          <button type="submit" class="btn-primary">Set Budget</button>
+        </form>
+      </div>
+
+      <div class="budget-progress">
+        <h3>Budget Progress</h3>
+        <div id="budget-progress-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="budget.js"></script>
+</body>
+</html>
